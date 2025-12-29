@@ -1,0 +1,2029 @@
+
+Hareth Alfaitori_22 ‏ <harethalfaitori@gmail.com>	30 ديسمبر 2025 في 12:32 ص
+إلى: harethalfaitori18@gmail.com
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نظام المبيعات - متجر إلكتروني متكامل</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+/* ====== إعادة تعيين الأساسي ====== */
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+:root {
+--primary-color: #6C63FF;
+--secondary-color: #FF6584;
+--accent-color: #36D1DC;
+--success-color: #4CAF50;
+--warning-color: #FF9800;
+--dark-color: #333;
+--light-color: #f9f9f9;
+--card-bg: #ffffff;
+--shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+--gradient: linear-gradient(135deg, var(--primary-color), var(--accent-color));
+}
+
+body {
+background-color: #f8fafc;
+color: var(--dark-color);
+line-height: 1.6;
+overflow-x: hidden;
+min-height: 100vh;
+}
+
+.container {
+width: 100%;
+max-width: 1200px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+/* ====== أنماط النصوص ====== */
+h1, h2, h3, h4 {
+color: var(--dark-color);
+margin-bottom: 15px;
+font-weight: 700;
+}
+
+h1 {
+font-size: 2.5rem;
+background: var(--gradient);
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+background-clip: text;
+}
+
+h2 {
+font-size: 2rem;
+color: var(--primary-color);
+position: relative;
+padding-bottom: 10px;
+}
+
+h2::after {
+content: '';
+position: absolute;
+bottom: 0;
+right: 0;
+width: 80px;
+height: 4px;
+background: var(--gradient);
+border-radius: 2px;
+}
+
+p {
+margin-bottom: 15px;
+color: #555;
+}
+
+/* ====== الأزرار ====== */
+.btn {
+display: inline-block;
+padding: 12px 28px;
+background: var(--gradient);
+color: white;
+border: none;
+border-radius: 50px;
+cursor: pointer;
+font-size: 16px;
+font-weight: 600;
+transition: all 0.3s ease;
+text-decoration: none;
+text-align: center;
+box-shadow: 0 4px 12px rgba(108, 99, 255, 0.3);
+}
+
+.btn:hover {
+transform: translateY(-3px);
+box-shadow: 0 6px 16px rgba(108, 99, 255, 0.4);
+}
+
+.btn-secondary {
+background: var(--secondary-color);
+box-shadow: 0 4px 12px rgba(255, 101, 132, 0.3);
+}
+
+.btn-secondary:hover {
+box-shadow: 0 6px 16px rgba(255, 101, 132, 0.4);
+}
+
+.btn-outline {
+background: transparent;
+border: 2px solid var(--primary-color);
+color: var(--primary-color);
+box-shadow: none;
+}
+
+.btn-outline:hover {
+background: var(--primary-color);
+color: white;
+}
+
+/* ====== شريط التنقل ====== */
+header {
+background: white;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+position: fixed;
+width: 100%;
+top: 0;
+z-index: 1000;
+}
+
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 20px 0;
+}
+
+.logo {
+display: flex;
+align-items: center;
+font-size: 1.8rem;
+font-weight: 800;
+color: var(--primary-color);
+text-decoration: none;
+}
+
+.logo i {
+margin-left: 10px;
+font-size: 2rem;
+}
+
+.nav-links {
+display: flex;
+list-style: none;
+}
+
+.nav-links li {
+margin-right: 30px;
+}
+
+.nav-links a {
+text-decoration: none;
+color: var(--dark-color);
+font-weight: 600;
+font-size: 16px;
+transition: color 0.3s;
+position: relative;
+}
+
+.nav-links a:hover {
+color: var(--primary-color);
+}
+
+.nav-links a.active {
+color: var(--primary-color);
+}
+
+.nav-links a.active::after {
+content: '';
+position: absolute;
+bottom: -5px;
+right: 0;
+width: 100%;
+height: 3px;
+background: var(--primary-color);
+border-radius: 2px;
+}
+
+.user-menu {
+display: flex;
+align-items: center;
+}
+
+.user-menu span {
+margin-left: 10px;
+font-weight: 600;
+color: var(--primary-color);
+}
+
+.avatar {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: var(--gradient);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+font-weight: bold;
+}
+
+/* ====== الأقسام الرئيسية ====== */
+.page {
+display: none;
+padding-top: 100px;
+min-height: 100vh;
+animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+display: block;
+}
+
+@keyframes fadeIn {
+from { opacity: 0; }
+to { opacity: 1; }
+}
+
+/* ====== صفحة تسجيل الدخول ====== */
+.auth-container {
+display: flex;
+justify-content: center;
+align-items: center;
+min-height: calc(100vh - 100px);
+}
+
+.auth-card {
+background: white;
+border-radius: 20px;
+box-shadow: var(--shadow);
+width: 100%;
+max-width: 450px;
+padding: 40px;
+text-align: center;
+}
+
+.auth-tabs {
+display: flex;
+margin-bottom: 30px;
+border-bottom: 2px solid #eee;
+}
+
+.auth-tab {
+flex: 1;
+padding: 15px;
+background: none;
+border: none;
+font-size: 18px;
+font-weight: 600;
+color: #777;
+cursor: pointer;
+transition: all 0.3s;
+}
+
+.auth-tab.active {
+color: var(--primary-color);
+border-bottom: 3px solid var(--primary-color);
+}
+
+.auth-form {
+display: none;
+}
+
+.auth-form.active {
+display: block;
+}
+
+.form-group {
+margin-bottom: 20px;
+text-align: right;
+}
+
+.form-group label {
+display: block;
+margin-bottom: 8px;
+font-weight: 600;
+color: var(--dark-color);
+}
+
+.form-control {
+width: 100%;
+padding: 14px 18px;
+border: 2px solid #e1e5eb;
+border-radius: 10px;
+font-size: 16px;
+transition: all 0.3s;
+}
+
+.form-control:focus {
+border-color: var(--primary-color);
+box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.1);
+outline: none;
+}
+
+/* ====== لوحة التحكم ====== */
+.dashboard-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 30px;
+}
+
+.stats-cards {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 25px;
+margin-bottom: 40px;
+}
+
+.stat-card {
+background: white;
+border-radius: 15px;
+padding: 25px;
+box-shadow: var(--shadow);
+display: flex;
+align-items: center;
+transition: transform 0.3s;
+}
+
+.stat-card:hover {
+transform: translateY(-5px);
+}
+
+.stat-icon {
+width: 70px;
+height: 70px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+margin-left: 20px;
+font-size: 30px;
+color: white;
+}
+
+.stat-info h3 {
+font-size: 2rem;
+margin-bottom: 5px;
+color: var(--dark-color);
+}
+
+.stat-info p {
+color: #777;
+font-size: 14px;
+}
+
+.main-content {
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 30px;
+margin-bottom: 50px;
+}
+
+.card {
+background: white;
+border-radius: 15px;
+padding: 25px;
+box-shadow: var(--shadow);
+margin-bottom: 25px;
+}
+
+.card-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 20px;
+}
+
+/* ====== جدول المنتجات ====== */
+.table-responsive {
+overflow-x: auto;
+}
+
+table {
+width: 100%;
+border-collapse: collapse;
+}
+
+thead {
+background: #f8f9fa;
+}
+
+th {
+padding: 15px;
+text-align: right;
+font-weight: 600;
+color: var(--dark-color);
+border-bottom: 2px solid #eee;
+}
+
+td {
+padding: 15px;
+border-bottom: 1px solid #eee;
+}
+
+tr:hover {
+background-color: #f9f9f9;
+}
+
+.badge {
+display: inline-block;
+padding: 5px 12px;
+border-radius: 20px;
+font-size: 14px;
+font-weight: 600;
+}
+
+.badge-success {
+background: rgba(76, 175, 80, 0.15);
+color: var(--success-color);
+}
+
+.badge-warning {
+background: rgba(255, 152, 0, 0.15);
+color: var(--warning-color);
+}
+
+.badge-danger {
+background: rgba(255, 101, 132, 0.15);
+color: var(--secondary-color);
+}
+
+.product-img {
+width: 50px;
+height: 50px;
+border-radius: 8px;
+object-fit: cover;
+}
+
+.action-buttons {
+display: flex;
+gap: 10px;
+}
+
+.action-btn {
+width: 35px;
+height: 35px;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: center;
+background: #f0f2f5;
+color: var(--dark-color);
+border: none;
+cursor: pointer;
+transition: all 0.2s;
+}
+
+.action-btn:hover {
+background: var(--primary-color);
+color: white;
+}
+
+/* ====== الطلبات الحديثة ====== */
+.orders-list {
+list-style: none;
+}
+
+.order-item {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding: 15px 0;
+border-bottom: 1px solid #eee;
+}
+
+.order-item:last-child {
+border-bottom: none;
+}
+
+.order-info h4 {
+margin-bottom: 5px;
+}
+
+.order-info p {
+font-size: 14px;
+color: #777;
+}
+
+/* ====== منتجات مميزة ====== */
+.featured-products {
+display: grid;
+grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+gap: 20px;
+margin-top: 20px;
+}
+
+.product-card {
+background: white;
+border-radius: 12px;
+overflow: hidden;
+box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+transition: all 0.3s;
+}
+
+.product-card:hover {
+transform: translateY(-8px);
+box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.product-img-container {
+height: 160px;
+overflow: hidden;
+}
+
+.product-img-large {
+width: 100%;
+height: 100%;
+object-fit: cover;
+transition: transform 0.5s;
+}
+
+.product-card:hover .product-img-large {
+transform: scale(1.05);
+}
+
+.product-info {
+padding: 15px;
+}
+
+.product-title {
+font-weight: 600;
+margin-bottom: 8px;
+font-size: 16px;
+}
+
+.product-price {
+color: var(--primary-color);
+font-weight: 700;
+font-size: 18px;
+margin-bottom: 10px;
+}
+
+/* ====== تذييل الصفحة ====== */
+footer {
+background: var(--dark-color);
+color: white;
+padding: 50px 0 20px;
+margin-top: 50px;
+}
+
+.footer-content {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 40px;
+margin-bottom: 40px;
+}
+
+.footer-section h3 {
+color: white;
+margin-bottom: 20px;
+font-size: 20px;
+}
+
+.footer-section p {
+color: #bbb;
+}
+
+.footer-links {
+list-style: none;
+}
+
+.footer-links li {
+margin-bottom: 12px;
+}
+
+.footer-links a {
+color: #bbb;
+text-decoration: none;
+transition: color 0.3s;
+}
+
+.footer-links a:hover {
+color: var(--primary-color);
+}
+
+.social-links {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+}
+
+.social-links a {
+width: 40px;
+height: 40px;
+border-radius: 50%;
+background: rgba(255, 255, 255, 0.1);
+display: flex;
+align-items: center;
+justify-content: center;
+color: white;
+text-decoration: none;
+transition: all 0.3s;
+}
+
+.social-links a:hover {
+background: var(--primary-color);
+transform: translateY(-3px);
+}
+
+.copyright {
+text-align: center;
+padding-top: 20px;
+border-top: 1px solid rgba(255, 255, 255, 0.1);
+color: #aaa;
+font-size: 14px;
+}
+
+/* ====== صفحة المنتجات ====== */
+.products-header {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 30px;
+}
+
+.search-box {
+position: relative;
+width: 300px;
+}
+
+.search-box input {
+width: 100%;
+padding: 12px 20px 12px 45px;
+border: 2px solid #e1e5eb;
+border-radius: 50px;
+font-size: 16px;
+}
+
+.search-box i {
+position: absolute;
+right: 18px;
+top: 50%;
+transform: translateY(-50%);
+color: #777;
+}
+
+.filters {
+display: flex;
+gap: 15px;
+margin-bottom: 30px;
+}
+
+.filter-btn {
+padding: 10px 20px;
+background: white;
+border: 2px solid #e1e5eb;
+border-radius: 50px;
+cursor: pointer;
+font-weight: 600;
+transition: all 0.3s;
+}
+
+.filter-btn.active {
+background: var(--primary-color);
+color: white;
+border-color: var(--primary-color);
+}
+
+/* ====== صفحة الإعدادات ====== */
+.settings-container {
+display: grid;
+grid-template-columns: 1fr 3fr;
+gap: 30px;
+}
+
+.settings-menu {
+background: white;
+border-radius: 15px;
+padding: 20px;
+box-shadow: var(--shadow);
+}
+
+.settings-menu ul {
+list-style: none;
+}
+
+.settings-menu li {
+margin-bottom: 10px;
+}
+
+.settings-menu a {
+display: block;
+padding: 15px;
+border-radius: 10px;
+text-decoration: none;
+color: var(--dark-color);
+font-weight: 600;
+transition: all 0.3s;
+}
+
+.settings-menu a:hover,
+.settings-menu a.active {
+background: rgba(108, 99, 255, 0.1);
+color: var(--primary-color);
+}
+
+.settings-content {
+background: white;
+border-radius: 15px;
+padding: 30px;
+box-shadow: var(--shadow);
+}
+
+/* ====== وسائط متجاوبة ====== */
+@media (max-width: 992px) {
+.main-content {
+grid-template-columns: 1fr;
+}
+
+.settings-container {
+grid-template-columns: 1fr;
+}
+}
+
+@media (max-width: 768px) {
+.nav-links {
+display: none;
+}
+
+h1 {
+font-size: 2rem;
+}
+
+h2 {
+font-size: 1.6rem;
+}
+
+.stats-cards {
+grid-template-columns: 1fr;
+}
+
+.products-header {
+flex-direction: column;
+align-items: flex-start;
+gap: 20px;
+}
+
+.search-box {
+width: 100%;
+}
+}
+
+/* ====== تأثيرات خاصة ====== */
+.pulse {
+animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+0% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0.7); }
+70% { box-shadow: 0 0 0 10px rgba(108, 99, 255, 0); }
+100% { box-shadow: 0 0 0 0 rgba(108, 99, 255, 0); }
+}
+
+.floating {
+animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+0% { transform: translateY(0px); }
+50% { transform: translateY(-10px); }
+100% { transform: translateY(0px); }
+}
+</style>
+</head>
+<body>
+<!-- شريط التنقل -->
+<header id="main-header">
+<div class="container">
+<nav>
+<a href="#" class="logo" onclick="showPage('dashboard')">
+<i class="fas fa-shopping-bag"></i>
+<span>نظام المبيعات</span>
+</a>
+
+<ul class="nav-links">
+<li><a href="#" class="nav-link active" onclick="showPage('dashboard')">الرئيسية</a></li>
+<li><a href="#" class="nav-link" onclick="showPage('products')">المنتجات</a></li>
+<li><a href="#" class="nav-link" onclick="showPage('orders')">الطلبات</a></li>
+<li><a href="#" class="nav-link" onclick="showPage('customers')">العملاء</a></li>
+<li><a href="#" class="nav-link" onclick="showPage('reports')">التقارير</a></li>
+<li><a href="#" class="nav-link" onclick="showPage('settings')">الإعدادات</a></li>
+</ul>
+
+<div class="user-menu" id="user-menu">
+<!-- سيتم تعبئة هذا الجزء عبر JavaScript بعد تسجيل الدخول -->
+</div>
+</nav>
+</div>
+</header>
+
+<!-- صفحات التطبيق -->
+<main id="main-content">
+<!-- صفحة تسجيل الدخول / إنشاء حساب -->
+<section id="auth-page" class="page active">
+<div class="container auth-container">
+<div class="auth-card">
+<div class="auth-tabs">
+<button class="auth-tab active" id="login-tab" onclick="showAuthForm('login')">تسجيل الدخول</button>
+<button class="auth-tab" id="register-tab" onclick="showAuthForm('register')">إنشاء حساب</button>
+</div>
+
+<!-- نموذج تسجيل الدخول -->
+<form id="login-form" class="auth-form active">
+<div class="form-group">
+<label for="login-email">البريد الإلكتروني</label>
+<input type="email" id="login-email" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+</div>
+
+<div class="form-group">
+<label for="login-password">كلمة المرور</label>
+<input type="password" id="login-password" class="form-control" placeholder="أدخل كلمة المرور" required>
+</div>
+
+<div class="form-group" style="text-align: left;">
+<input type="checkbox" id="remember-me">
+<label for="remember-me" style="display: inline; margin-right: 8px;">تذكرني</label>
+</div>
+
+<button type="submit" class="btn" style="width: 100%;">تسجيل الدخول</button>
+
+<p style="margin-top: 20px;">
+<a href="#" style="color: var(--primary-color); text-decoration: none;">نسيت كلمة المرور؟</a>
+</p>
+</form>
+
+<!-- نموذج إنشاء حساب -->
+<form id="register-form" class="auth-form">
+<div class="form-group">
+<label for="register-name">الاسم الكامل</label>
+<input type="text" id="register-name" class="form-control" placeholder="أدخل اسمك الكامل" required>
+</div>
+
+<div class="form-group">
+<label for="register-email">البريد الإلكتروني</label>
+<input type="email" id="register-email" class="form-control" placeholder="أدخل بريدك الإلكتروني" required>
+</div>
+
+<div class="form-group">
+<label for="register-password">كلمة المرور</label>
+<input type="password" id="register-password" class="form-control" placeholder="أنشئ كلمة مرور قوية" required>
+</div>
+
+<div class="form-group">
+<label for="register-confirm-password">تأكيد كلمة المرور</label>
+<input type="password" id="register-confirm-password" class="form-control" placeholder="أعد إدخال كلمة المرور" required>
+</div>
+
+<div class="form-group" style="text-align: left;">
+<input type="checkbox" id="terms" required>
+<label for="terms" style="display: inline; margin-right: 8px;">أوافق على <a href="#" style="color: var(--primary-color);">الشروط والأحكام</a></label>
+</div>
+
+<button type="submit" class="btn" style="width: 100%;">إنشاء حساب</button>
+</form>
+</div>
+</div>
+</section>
+
+<!-- لوحة التحكم -->
+<section id="dashboard-page" class="page">
+<div class="container">
+<div class="dashboard-header">
+<div>
+<h1>لوحة التحكم</h1>
+<p>مرحباً بعودتك، <span id="user-greeting">محمد</span>! إليك نظرة عامة على نشاط متجرك.</p>
+</div>
+<button class="btn" onclick="showPage('products')"><i class="fas fa-plus"></i> إضافة منتج جديد</button>
+</div>
+
+<div class="stats-cards">
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #6C63FF, #8A84FF);">
+<i class="fas fa-shopping-cart"></i>
+</div>
+<div class="stat-info">
+<h3 id="total-orders">1,248</h3>
+<p>إجمالي الطلبات</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #FF6584, #FF8AA3);">
+<i class="fas fa-chart-line"></i>
+</div>
+<div class="stat-info">
+<h3 id="total-revenue">$24,580</h3>
+<p>إجمالي الإيرادات</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #36D1DC, #5BC0DE);">
+<i class="fas fa-users"></i>
+</div>
+<div class="stat-info">
+<h3 id="total-customers">542</h3>
+<p>إجمالي العملاء</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #66BB6A);">
+<i class="fas fa-box"></i>
+</div>
+<div class="stat-info">
+<h3 id="total-products">89</h3>
+<p>إجمالي المنتجات</p>
+</div>
+</div>
+</div>
+
+<div class="main-content">
+<div>
+<div class="card">
+<div class="card-header">
+<h2>الطلبات الحديثة</h2>
+<a href="#" onclick="showPage('orders')" style="color: var(--primary-color); text-decoration: none;">عرض الكل</a>
+</div>
+
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>رقم الطلب</th>
+<th>العميل</th>
+<th>التاريخ</th>
+<th>المبلغ</th>
+<th>الحالة</th>
+</tr>
+</thead>
+<tbody id="recent-orders">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>المنتجات الأكثر مبيعاً</h2>
+</div>
+
+<div class="featured-products" id="top-products">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</div>
+</div>
+</div>
+
+<div>
+<div class="card">
+<div class="card-header">
+<h2>نظرة سريعة</h2>
+</div>
+
+<div style="text-align: center; padding: 20px 0;">
+<div style="width: 200px; height: 200px; margin: 0 auto 20px; position: relative;">
+<canvas id="salesChart"></canvas>
+</div>
+<h3>مبيعات هذا الشهر</h3>
+<p style="color: var(--primary-color); font-size: 24px; font-weight: bold;">$8,420</p>
+<p style="color: var(--success-color);"><i class="fas fa-arrow-up"></i> زيادة 12% عن الشهر الماضي</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>الأنشطة الحديثة</h2>
+</div>
+
+<ul class="orders-list" id="recent-activities">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</ul>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- صفحة المنتجات -->
+<section id="products-page" class="page">
+<div class="container">
+<div class="products-header">
+<div>
+<h1>إدارة المنتجات</h1>
+<p>إدارة منتجات متجرك وإضافة منتجات جديدة وتعديل المعلومات</p>
+</div>
+
+<div class="search-box">
+<input type="text" placeholder="البحث في المنتجات..." id="product-search">
+<i class="fas fa-search"></i>
+</div>
+</div>
+
+<div class="filters">
+<button class="filter-btn active" onclick="filterProducts('all')">الكل</button>
+<button class="filter-btn" onclick="filterProducts('in-stock')">متوفر</button>
+<button class="filter-btn" onclick="filterProducts('out-of-stock')">غير متوفر</button>
+<button class="filter-btn" onclick="filterProducts('discount')">عروض خاصة</button>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>جميع المنتجات</h2>
+<button class="btn" onclick="openAddProductModal()"><i class="fas fa-plus"></i> إضافة منتج</button>
+</div>
+
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>الصورة</th>
+<th>اسم المنتج</th>
+<th>الفئة</th>
+<th>السعر</th>
+<th>الكمية</th>
+<th>الحالة</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="products-table">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- صفحة الطلبات -->
+<section id="orders-page" class="page">
+<div class="container">
+<div class="dashboard-header">
+<div>
+<h1>إدارة الطلبات</h1>
+<p>عرض وتتبع جميع طلبات العملاء وتحديث حالاتها</p>
+</div>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>جميع الطلبات</h2>
+<div class="search-box" style="width: 250px;">
+<input type="text" placeholder="ابحث برقم الطلب..." id="order-search">
+<i class="fas fa-search"></i>
+</div>
+</div>
+
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>رقم الطلب</th>
+<th>العميل</th>
+<th>تاريخ الطلب</th>
+<th>المبلغ</th>
+<th>طريقة الدفع</th>
+<th>الحالة</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="orders-table">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- صفحة العملاء -->
+<section id="customers-page" class="page">
+<div class="container">
+<div class="dashboard-header">
+<div>
+<h1>إدارة العملاء</h1>
+<p>عرض وتتبع جميع عملاء المتجر ومعلوماتهم</p>
+</div>
+<button class="btn"><i class="fas fa-user-plus"></i> إضافة عميل جديد</button>
+</div>
+
+<div class="card">
+<div class="card-header">
+<h2>قائمة العملاء</h2>
+<div class="search-box" style="width: 250px;">
+<input type="text" placeholder="ابحث عن عميل..." id="customer-search">
+<i class="fas fa-search"></i>
+</div>
+</div>
+
+<div class="table-responsive">
+<table>
+<thead>
+<tr>
+<th>العميل</th>
+<th>البريد الإلكتروني</th>
+<th>الهاتف</th>
+<th>عدد الطلبات</th>
+<th>إجمالي المشتريات</th>
+<th>تاريخ التسجيل</th>
+<th>الإجراءات</th>
+</tr>
+</thead>
+<tbody id="customers-table">
+<!-- سيتم تعبئتها عبر JavaScript -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</section>
+
+<!-- صفحة التقارير -->
+<section id="reports-page" class="page">
+<div class="container">
+<div class="dashboard-header">
+<div>
+<h1>التقارير والتحليلات</h1>
+<p>تحليل أداء متجرك وإحصاءات المبيعات</p>
+</div>
+<button class="btn"><i class="fas fa-download"></i> تصدير التقرير</button>
+</div>
+
+<div class="stats-cards">
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #6C63FF, #8A84FF);">
+<i class="fas fa-calendar-day"></i>
+</div>
+<div class="stat-info">
+<h3>$1,850</h3>
+<p>مبيعات اليوم</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #FF6584, #FF8AA3);">
+<i class="fas fa-calendar-week"></i>
+</div>
+<div class="stat-info">
+<h3>$12,420</h3>
+<p>مبيعات هذا الأسبوع</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #36D1DC, #5BC0DE);">
+<i class="fas fa-calendar-alt"></i>
+</div>
+<div class="stat-info">
+<h3>$24,580</h3>
+<p>مبيعات هذا الشهر</p>
+</div>
+</div>
+
+<div class="stat-card">
+<div class="stat-icon" style="background: linear-gradient(135deg, #4CAF50, #66BB6A);">
+<i class="fas fa-chart-pie"></i>
+</div>
+<div class="stat-info">
+<h3>68%</h3>
+<p>نسبة تحقيق الهدف</p>
+</div>
+</div>
+</div>
+
+<div class="main-content">
+<div class="card">
+<h2>مبيعات الشهر الحالي</h2>
+<div style="height: 300px; position: relative;">
+<canvas id="monthlySalesChart"></canvas>
+</div>
+</div>
+
+<div class="card">
+<h2>توزيع المبيعات حسب الفئة</h2>
+<div style="height: 300px; position: relative;">
+<canvas id="categoryChart"></canvas>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- صفحة الإعدادات -->
+<section id="settings-page" class="page">
+<div class="container">
+<div class="dashboard-header">
+<h1>الإعدادات</h1>
+<p>إدارة إعدادات متجرك وتخصيص النظام حسب احتياجاتك</p>
+</div>
+
+<div class="settings-container">
+<div class="settings-menu">
+<ul>
+<li><a href="#" class="settings-link active" onclick="showSettingsTab('general')"><i class="fas fa-cog"></i> الإعدادات العامة</a></li>
+<li><a href="#" class="settings-link" onclick="showSettingsTab('payment')"><i class="fas fa-credit-card"></i> طرق الدفع</a></li>
+<li><a href="#" class="settings-link" onclick="showSettingsTab('shipping')"><i class="fas fa-shipping-fast"></i> الشحن والتوصيل</a></li>
+<li><a href="#" class="settings-link" onclick="showSettingsTab('notifications')"><i class="fas fa-bell"></i> الإشعارات</a></li>
+<li><a href="#" class="settings-link" onclick="showSettingsTab('security')"><i class="fas fa-shield-alt"></i> الأمان</a></li>
+</ul>
+</div>
+
+<div class="settings-content">
+<div id="general-settings" class="settings-tab">
+<h2>الإعدادات العامة</h2>
+<form id="general-settings-form">
+<div class="form-group">
+<label for="store-name">اسم المتجر</label>
+<input type="text" id="store-name" class="form-control" value="متجر الإلكتروني" required>
+</div>
+
+<div class="form-group">
+<label for="store-email">البريد الإلكتروني للمتجر</label>
+<input type="email" id="store-email" class="form-control" value="info@example.com" required>
+</div>
+
+<div class="form-group">
+<label for="store-phone">هاتف المتجر</label>
+<input type="tel" id="store-phone" class="form-control" value="+966 123 456 789" required>
+</div>
+
+<div class="form-group">
+<label for="store-address">عنوان المتجر</label>
+<textarea id="store-address" class="form-control" rows="3" required>الرياض، المملكة العربية السعودية</textarea>
+</div>
+
+<div class="form-group">
+<label for="store-currency">العملة</label>
+<select id="store-currency" class="form-control">
+<option value="SAR">ريال سعودي (SAR)</option>
+<option value="USD">دولار أمريكي (USD)</option>
+<option value="EUR">يورو (EUR)</option>
+</select>
+</div>
+
+<button type="submit" class="btn">حفظ التغييرات</button>
+</form>
+</div>
+
+<div id="payment-settings" class="settings-tab" style="display: none;">
+<h2>إعدادات الدفع</h2>
+<p>إدارة طرق الدفع المتاحة في متجرك</p>
+<!-- محتوى إعدادات الدفع -->
+</div>
+
+<div id="security-settings" class="settings-tab" style="display: none;">
+<h2>إعدادات الأمان</h2>
+<p>إدارة إعدادات الأمان وكلمة المرور</p>
+<!-- محتوى إعدادات الأمان -->
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+
+<!-- تذييل الصفحة -->
+<footer>
+<div class="container">
+<div class="footer-content">
+<div class="footer-section">
+<h3>نظام المبيعات</h3>
+<p>منصة متكاملة لإدارة متجرك الإلكتروني بكل سهولة واحترافية. نوفر لك جميع الأدوات التي تحتاجها لنمو تجارتك.</p>
+<div class="social-links">
+<a href="#"><i class="fab fa-twitter"></i></a>
+<a href="#"><i class="fab fa-facebook-f"></i></a>
+<a href="#"><i class="fab fa-instagram"></i></a>
+<a href="#"><i class="fab fa-linkedin-in"></i></a>
+</div>
+</div>
+
+<div class="footer-section">
+<h3>روابط سريعة</h3>
+<ul class="footer-links">
+<li><a href="#" onclick="showPage('dashboard')">الرئيسية</a></li>
+<li><a href="#" onclick="showPage('products')">المنتجات</a></li>
+<li><a href="#" onclick="showPage('orders')">الطلبات</a></li>
+<li><a href="#" onclick="showPage('customers')">العملاء</a></li>
+<li><a href="#" onclick="showPage('reports')">التقارير</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h3>الدعم</h3>
+<ul class="footer-links">
+<li><a href="#">المساعدة والدعم</a></li>
+<li><a href="#">الأسئلة الشائعة</a></li>
+<li><a href="#">الاتصال بنا</a></li>
+<li><a href="#">الشروط والأحكام</a></li>
+<li><a href="#">سياسة الخصوصية</a></li>
+</ul>
+</div>
+
+<div class="footer-section">
+<h3>اتصل بنا</h3>
+<p><i class="fas fa-map-marker-alt"></i> الرياض، المملكة العربية السعودية</p>
+<p><i class="fas fa-phone"></i> +966 123 456 789</p>
+<p><i class="fas fa-envelope"></i> info@example.com</p>
+</div>
+</div>
+
+<div class="copyright">
+<p>© 2023 نظام المبيعات. جميع الحقوق محفوظة.</p>
+</div>
+</div>
+</footer>
+
+<!-- نموذج إضافة منتج -->
+<div id="add-product-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center;">
+<div style="background: white; border-radius: 15px; width: 90%; max-width: 600px; max-height: 90vh; overflow-y: auto; padding: 30px;">
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px;">
+<h2>إضافة منتج جديد</h2>
+<button onclick="closeAddProductModal()" style="background: none; border: none; font-size: 24px; color: #777; cursor: pointer;">&times;</button>
+</div>
+
+<form id="add-product-form">
+<div class="form-group">
+<label for="product-name">اسم المنتج</label>
+<input type="text" id="product-name" class="form-control" required>
+</div>
+
+<div class="form-group">
+<label for="product-category">الفئة</label>
+<select id="product-category" class="form-control" required>
+<option value="">اختر الفئة</option>
+<option value="electronics">إلكترونيات</option>
+<option value="fashion">أزياء</option>
+<option value="home">منزلية</option>
+<option value="beauty">الجمال والعناية</option>
+<option value="sports">رياضية</option>
+</select>
+</div>
+
+<div class="form-group">
+<label for="product-price">السعر</label>
+<input type="number" id="product-price" class="form-control" step="0.01" required>
+</div>
+
+<div class="form-group">
+<label for="product-quantity">الكمية</label>
+<input type="number" id="product-quantity" class="form-control" required>
+</div>
+
+<div class="form-group">
+<label for="product-description">الوصف</label>
+<textarea id="product-description" class="form-control" rows="4"></textarea>
+</div>
+
+<div class="form-group">
+<label for="product-image">صورة المنتج (رابط)</label>
+<input type="text" id="product-image" class="form-control" placeholder="https://example.com/image.jpg">
+</div>
+
+<div style="display: flex; gap: 15px; margin-top: 30px;">
+<button type="submit" class="btn">حفظ المنتج</button>
+<button type="button" class="btn btn-outline" onclick="closeAddProductModal()">إلغاء</button>
+</div>
+</form>
+</div>
+</div>
+
+<script>
+// بيانات التطبيق
+const appData = {
+currentUser: null,
+isLoggedIn: false,
+products: [
+{id: 1, name: "هاتف ذكي X10", category: "electronics", price: 2499, quantity: 15, status: "in-stock", image: "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 2, name: "ساعة ذكية Pro", category: "electronics", price: 899, quantity: 8, status: "in-stock", image: "https://images.unsplash.com/photo-1523275335684-37898b6baf30?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 3, name: "حذاء رياضي", category: "fashion", price: 299, quantity: 0, status: "out-of-stock", image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D3D&auto=format&fit=crop&w=500&q=80"},
+{id: 4, name: "سماعات لاسلكية", category: "electronics", price: 599, quantity: 22, status: "in-stock", image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 5, name: "قلم ذكي", category: "electronics", price: 199, quantity: 5, status: "in-stock", image: "https://images.unsplash.com/photo-1583484963886-cfe2bff2945f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 6, name: "جهاز لوحي", category: "electronics", price: 1299, quantity: 12, status: "in-stock", image: "https://images.unsplash.com/photo-1546054452-c7d178d737c6?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 7, name: "عطر فاخر", category: "beauty", price: 450, quantity: 18, status: "in-stock", image: "https://images.unsplash.com/photo-1541643600914-78b084683601?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"},
+{id: 8, name: "كرسي مكتب", category: "home", price: 799, quantity: 7, status: "in-stock", image: "https://images.unsplash.com/photo-1586023492125-27b2c045efd7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80"}
+],
+orders: [
+{id: "ORD-1001", customer: "أحمد محمد", date: "2023-10-15", amount: 2499, payment: "بطاقة ائتمان", status: "مكتمل"},
+{id: "ORD-1002", customer: "سارة عبدالله", date: "2023-10-14", amount: 899, payment: "الدفع عند الاستلام", status: "قيد التجهيز"},
+{id: "ORD-1003", customer: "خالد علي", date: "2023-10-13", amount: 1798, payment: "بطاقة ائتمان", status: "مكتمل"},
+{id: "ORD-1004", customer: "فاطمة حسن", date: "2023-10-12", amount: 599, payment: "حوالة بنكية", status: "ملغي"},
+{id: "ORD-1005", customer: "عمر سعيد", date: "2023-10-11", amount: 1299, payment: "بطاقة ائتمان", status: "مكتمل"},
+{id: "ORD-1006", customer: "نورة سالم", date: "2023-10-10", amount: 450, payment: "الدفع عند الاستلام", status: "قيد التجهيز"}
+],
+customers: [
+{name: "أحمد محمد", email: "ahmed@example.com", phone: "0501234567", orders: 5, total: 5495, joinDate: "2023-01-15"},
+{name: "سارة عبدالله", email: "sara@example.com", phone: "0557654321", orders: 3, total: 2697, joinDate: "2023-02-20"},
+{name: "خالد علي", email: "khaled@example.com", phone: "0549876543", orders: 8, total: 8792, joinDate: "2022-11-05"},
+{name: "فاطمة حسن", email: "fatima@example.com", phone: "0531122334", orders: 2, total: 1198, joinDate: "2023-03-12"},
+{name: "عمر سعيد", email: "omar@example.com", phone: "0505566778", orders: 4, total: 3596, joinDate: "2023-04-18"}
+]
+};
+
+// تهيئة التطبيق عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+// التحقق مما إذا كان المستخدم مسجل الدخول بالفعل
+const savedUser = localStorage.getItem('currentUser');
+if (savedUser) {
+appData.currentUser = JSON.parse(savedUser);
+appData.isLoggedIn = true;
+showDashboard();
+} else {
+showAuthPage();
+}
+
+// إعداد معالجات الأحداث للنماذج
+setupEventListeners();
+
+// إنشاء الرسوم البيانية
+createCharts();
+});
+
+// إعداد معالجات الأحداث
+function setupEventListeners() {
+// نموذج تسجيل الدخول
+document.getElementById('login-form').addEventListener('submit', function(e) {
+e.preventDefault();
+const email = document.getElementById('login-email').value;
+const password = document.getElementById('login-password').value;
+
+// محاكاة تسجيل الدخول
+if (email && password) {
+loginUser(email);
+} else {
+alert('يرجى ملء جميع الحقول');
+}
+});
+
+// نموذج إنشاء حساب
+document.getElementById('register-form').addEventListener('submit', function(e) {
+e.preventDefault();
+const name = document.getElementById('register-name').value;
+const email = document.getElementById('register-email').value;
+const password = document.getElementById('register-password').value;
+const confirmPassword = document.getElementById('register-confirm-password').value;
+
+if (password !== confirmPassword) {
+alert('كلمتا المرور غير متطابقتين');
+return;
+}
+
+if (name && email && password) {
+// محاكاة إنشاء حساب
+registerUser(name, email);
+} else {
+alert('يرجى ملء جميع الحقول');
+}
+});
+
+// نموذج إضافة منتج
+document.getElementById('add-product-form').addEventListener('submit', function(e) {
+e.preventDefault();
+addNewProduct();
+});
+
+// نموذج الإعدادات العامة
+document.getElementById('general-settings-form').addEventListener('submit', function(e) {
+e.preventDefault();
+alert('تم حفظ الإعدادات بنجاح!');
+});
+
+// بحث المنتجات
+document.getElementById('product-search').addEventListener('input', function(e) {
+searchProducts(e.target.value);
+});
+}
+
+// عرض صفحة المصادقة
+function showAuthPage() {
+document.getElementById('main-header').style.display = 'none';
+document.getElementById('auth-page').classList.add('active');
+document.getElementById('dashboard-page').classList.remove('active');
+document.getElementById('products-page').classList.remove('active');
+document.getElementById('orders-page').classList.remove('active');
+document.getElementById('customers-page').classList.remove('active');
+document.getElementById('reports-page').classList.remove('active');
+document.getElementById('settings-page').classList.remove('active');
+document.querySelector('footer').style.display = 'none';
+}
+
+// تسجيل الدخول
+function loginUser(email) {
+const name = email.split('@')[0];
+appData.currentUser = {
+name: name.charAt(0).toUpperCase() + name.slice(1),
+email: email,
+joinDate: new Date().toISOString().split('T')[0]
+};
+
+appData.isLoggedIn = true;
+localStorage.setItem('currentUser', JSON.stringify(appData.currentUser));
+showDashboard();
+}
+
+// إنشاء حساب جديد
+function registerUser(name, email) {
+appData.currentUser = {
+name: name,
+email: email,
+joinDate: new Date().toISOString().split('T')[0]
+};
+
+appData.isLoggedIn = true;
+localStorage.setItem('currentUser', JSON.stringify(appData.currentUser));
+showDashboard();
+}
+
+// تسجيل الخروج
+function logoutUser() {
+appData.currentUser = null;
+appData.isLoggedIn = false;
+localStorage.removeItem('currentUser');
+showAuthPage();
+}
+
+// عرض لوحة التحكم
+function showDashboard() {
+document.getElementById('main-header').style.display = 'block';
+document.getElementById('auth-page').classList.remove('active');
+document.getElementById('dashboard-page').classList.add('active');
+document.getElementById('products-page').classList.remove('active');
+document.getElementById('orders-page').classList.remove('active');
+document.getElementById('customers-page').classList.remove('active');
+document.getElementById('reports-page').classList.remove('active');
+document.getElementById('settings-page').classList.remove('active');
+document.querySelector('footer').style.display = 'block';
+
+// تحديث واجهة المستخدم
+updateUserMenu();
+populateDashboardData();
+populateProductsTable();
+populateOrdersTable();
+populateCustomersTable();
+
+// تحديث الروابط النشطة في شريط التنقل
+updateActiveNavLink('dashboard');
+}
+
+// تبديل صفحات التطبيق
+function showPage(pageId) {
+// إخفاء جميع الصفحات
+const pages = document.querySelectorAll('.page');
+pages.forEach(page => page.classList.remove('active'));
+
+// عرض الصفحة المطلوبة
+document.getElementById(`${pageId}-page`).classList.add('active');
+
+// تحديث الروابط النشطة في شريط التنقل
+updateActiveNavLink(pageId);
+
+// تحديث البيانات إذا لزم الأمر
+if (pageId === 'products') {
+populateProductsTable();
+} else if (pageId === 'orders') {
+populateOrdersTable();
+} else if (pageId === 'customers') {
+populateCustomersTable();
+} else if (pageId === 'reports') {
+updateCharts();
+}
+}
+
+// تحديث رابط التنقل النشط
+function updateActiveNavLink(activePage) {
+const navLinks = document.querySelectorAll('.nav-link');
+navLinks.forEach(link => link.classList.remove('active'));
+
+const activeLink = document.querySelector(`.nav-link[onclick="showPage('${activePage}')"]`);
+if (activeLink) {
+activeLink.classList.add('active');
+}
+}
+
+// تحديث قائمة المستخدم
+function updateUserMenu() {
+const userMenu = document.getElementById('user-menu');
+if (appData.currentUser) {
+const firstName = appData.currentUser.name.split(' ')[0];
+const initials = appData.currentUser.name.split(' ').map(n => n[0]).join('').toUpperCase();
+
+userMenu.innerHTML = `
+<div class="avatar">${initials.substring(0, 2)}</div>
+<span>${firstName}</span>
+<button onclick="logoutUser()" style="margin-right: 15px; background: none; border: none; color: #777; cursor: pointer; font-size: 18px;">
+<i class="fas fa-sign-out-alt"></i>
+</button>
+`;
+
+// تحديث التحية في لوحة التحكم
+document.getElementById('user-greeting').textContent = firstName;
+}
+}
+
+// عرض نموذج المصادقة المطلوب
+function showAuthForm(formType) {
+// تحديث التبويبات النشطة
+document.getElementById('login-tab').classList.toggle('active', formType === 'login');
+document.getElementById('register-tab').classList.toggle('active', formType === 'register');
+
+// عرض النموذج المطلوب
+document.getElementById('login-form').classList.toggle('active', formType === 'login');
+document.getElementById('register-form').classList.toggle('active', formType === 'register');
+}
+
+// ملء بيانات لوحة التحكم
+function populateDashboardData() {
+// تحديث الإحصائيات
+document.getElementById('total-orders').textContent = appData.orders.length.toLocaleString();
+document.getElementById('total-customers').textContent = appData.customers.length.toLocaleString();
+document.getElementById('total-products').textContent = appData.products.length.toLocaleString();
+
+// حساب إجمالي الإيرادات
+const totalRevenue = appData.orders.reduce((sum, order) => sum + order.amount, 0);
+document.getElementById('total-revenue').textContent = `$${totalRevenue.toLocaleString()}`;
+
+// ملء الطلبات الحديثة
+const recentOrdersContainer = document.getElementById('recent-orders');
+recentOrdersContainer.innerHTML = '';
+
+const recentOrders = appData.orders.slice(0, 5);
+recentOrders.forEach(order => {
+const statusClass = order.status === 'مكتمل' ? 'badge-success' :
+order.status === 'قيد التجهيز' ? 'badge-warning' : 'badge-danger';
+
+const row = document.createElement('tr');
+row.innerHTML = `
+<td><strong>${order.id}</strong></td>
+<td>${order.customer}</td>
+<td>${order.date}</td>
+<td><strong>$${order.amount.toLocaleString()}</strong></td>
+<td><span class="badge ${statusClass}">${order.status}</span></td>
+`;
+recentOrdersContainer.appendChild(row);
+});
+
+// ملء المنتجات الأكثر مبيعاً
+const topProductsContainer = document.getElementById('top-products');
+topProductsContainer.innerHTML = '';
+
+const topProducts = appData.products.slice(0, 4);
+topProducts.forEach(product => {
+const productCard = document.createElement('div');
+productCard.className = 'product-card';
+productCard.innerHTML = `
+<div class="product-img-container">
+<img src="${product.image}" alt="${product.name}" class="product-img-large">
+</div>
+<div class="product-info">
+<div class="product-title">${product.name}</div>
+<div class="product-price">$${product.price.toLocaleString()}</div>
+<div style="font-size: 14px; color: ${product.quantity > 0 ? 'var(--success-color)' : 'var(--secondary-color)'}">
+${product.quantity > 0 ? 'متوفر' : 'غير متوفر'}
+</div>
+</div>
+`;
+topProductsContainer.appendChild(productCard);
+});
+
+// ملء الأنشطة الحديثة
+const activitiesContainer = document.getElementById('recent-activities');
+activitiesContainer.innerHTML = '';
+
+const activities = [
+{action: 'طلب جديد', details: 'تم استلام طلب جديد من أحمد محمد', time: 'منذ 5 دقائق'},
+{action: 'تسجيل دخول', details: 'تم تسجيل الدخول إلى حسابك', time: 'منذ 15 دقيقة'},
+{action: 'تحديث المنتج', details: 'تم تحديث معلومات المنتج "هاتف ذكي X10"', time: 'منذ ساعة'},
+{action: 'دفع ناجح', details: 'تم تأكيد دفع طلب ORD-1005', time: 'منذ 3 ساعات'},
+{action: 'تسجيل عميل جديد', details: 'سجل عمر سعيد كعميل جديد', time: 'منذ 5 ساعات'}
+];
+
+activities.forEach(activity => {
+const activityItem = document.createElement('li');
+activityItem.className = 'order-item';
+activityItem.innerHTML = `
+<div class="order-info">
+<h4>${activity.action}</h4>
+<p>${activity.details}</p>
+</div>
+<span style="color: #777; font-size: 14px;">${activity.time}</span>
+`;
+activitiesContainer.appendChild(activityItem);
+});
+}
+
+// ملء جدول المنتجات
+function populateProductsTable() {
+const productsTable = document.getElementById('products-table');
+productsTable.innerHTML = '';
+
+appData.products.forEach(product => {
+const statusClass = product.quantity > 10 ? 'badge-success' :
+product.quantity > 0 ? 'badge-warning' : 'badge-danger';
+const statusText = product.quantity > 10 ? 'متوفر' :
+product.quantity > 0 ? 'كمية محدودة' : 'غير متوفر';
+
+const row = document.createElement('tr');
+row.innerHTML = `
+<td><img src="${product.image}" alt="${product.name}" class="product-img"></td>
+<td><strong>${product.name}</strong></td>
+<td>${getCategoryName(product.category)}</td>
+<td><strong>$${product.price.toLocaleString()}</strong></td>
+<td>${product.quantity}</td>
+<td><span class="badge ${statusClass}">${statusText}</span></td>
+<td>
+<div class="action-buttons">
+<button class="action-btn" onclick="editProduct(${product.id})"><i class="fas fa-edit"></i></button>
+<button class="action-btn" onclick="deleteProduct(${product.id})"><i class="fas fa-trash"></i></button>
+</div>
+</td>
+`;
+productsTable.appendChild(row);
+});
+}
+
+// الحصول على اسم الفئة
+function getCategoryName(category) {
+const categories = {
+'electronics': 'إلكترونيات',
+'fashion': 'أزياء',
+'home': 'منزلية',
+'beauty': 'الجمال والعناية',
+'sports': 'رياضية'
+};
+return categories[category] || category;
+}
+
+// تصفية المنتجات
+function filterProducts(filter) {
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => btn.classList.remove('active'));
+event.target.classList.add('active');
+// في تطبيق حقيقي، هنا سيتم تصفية المنتجات وعرضها
+// لكن في هذا المثال، سنقوم فقط بإظهار رسالة
+alert(`سيتم عرض المنتجات: ${filter === 'all' ? 'الكل' :
+filter === 'in-stock' ? 'المتوفر' :
+filter === 'out-of-stock' ? 'غير المتوفر' : 'العروض الخاصة'}`);
+}
+
+// بحث المنتجات
+function searchProducts(query) {
+// في تطبيق حقيقي، هنا سيتم البحث في المنتجات وعرض النتائج
+console.log(`بحث عن: ${query}`);
+}
+
+// فتح نموذج إضافة منتج
+function openAddProductModal() {
+document.getElementById('add-product-modal').style.display = 'flex';
+}
+
+// إغلاق نموذج إضافة منتج
+function closeAddProductModal() {
+document.getElementById('add-product-modal').style.display = 'none';
+document.getElementById('add-product-form').reset();
+}
+
+// إضافة منتج جديد
+function addNewProduct() {
+const name = document.getElementById('product-name').value;
+const category = document.getElementById('product-category').value;
+const price = parseFloat(document.getElementById('product-price').value);
+const quantity = parseInt(document.getElementById('product-quantity').value);
+const description = document.getElementById('product-description').value;
+const image = document.getElementById('product-image').value || 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=500&q=80';
+
+const newProduct = {
+id: appData.products.length + 1,
+name: name,
+category: category,
+price: price,
+quantity: quantity,
+status: quantity > 0 ? 'in-stock' : 'out-of-stock',
+image: image,
+description: description
+};
+
+appData.products.unshift(newProduct);
+populateProductsTable();
+closeAddProductModal();
+alert('تم إضافة المنتج بنجاح!');
+
+// تحديث الإحصائيات
+document.getElementById('total-products').textContent = appData.products.length.toLocaleString();
+}
+
+// تعديل منتج
+function editProduct(productId) {
+const product = appData.products.find(p => p.id === productId);
+if (product) {
+alert(`سيتم فتح نموذج تعديل المنتج: ${product.name}`);
+// في التطبيق الحقيقي، سيتم فتح نموذج التعديل مع تعبئة البيانات
+}
+}
+
+// حذف منتج
+function deleteProduct(productId) {
+if (confirm('هل أنت متأكد من حذف هذا المنتج؟')) {
+appData.products = appData.products.filter(p => p.id !== productId);
+populateProductsTable();
+alert('تم حذف المنتج بنجاح!');
+
+// تحديث الإحصائيات
+document.getElementById('total-products').textContent = appData.products.length.toLocaleString();
+}
+}
+
+// ملء جدول الطلبات
+function populateOrdersTable() {
+const ordersTable = document.getElementById('orders-table');
+ordersTable.innerHTML = '';
+
+appData.orders.forEach(order => {
+const statusClass = order.status === 'مكتمل' ? 'badge-success' :
+order.status === 'قيد التجهيز' ? 'badge-warning' : 'badge-danger';
+
+const row = document.createElement('tr');
+row.innerHTML = `
+<td><strong>${order.id}</strong></td>
+<td>${order.customer}</td>
+<td>${order.date}</td>
+<td><strong>$${order.amount.toLocaleString()}</strong></td>
+<td>${order.payment}</td>
+<td><span class="badge ${statusClass}">${order.status}</span></td>
+<td>
+<div class="action-buttons">
+<button class="action-btn" onclick="viewOrderDetails('${order.id}')"><i class="fas fa-eye"></i></button>
+<button class="action-btn" onclick="updateOrderStatus('${order.id}')"><i class="fas fa-edit"></i></button>
+</div>
+</td>
+`;
+ordersTable.appendChild(row);
+});
+}
+
+// عرض تفاصيل الطلب
+function viewOrderDetails(orderId) {
+alert(`عرض تفاصيل الطلب: ${orderId}`);
+}
+
+// تحديث حالة الطلب
+function updateOrderStatus(orderId) {
+alert(`تحديث حالة الطلب: ${orderId}`);
+}
+
+// ملء جدول العملاء
+function populateCustomersTable() {
+const customersTable = document.getElementById('customers-table');
+customersTable.innerHTML = '';
+
+appData.customers.forEach(customer => {
+const row = document.createElement('tr');
+row.innerHTML = `
+<td>
+<div style="display: flex; align-items: center;">
+<div class="avatar" style="width: 35px; height: 35px; font-size: 14px; margin-left: 10px;">
+${customer.name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase()}
+</div>
+<strong>${customer.name}</strong>
+</div>
+</td>
+<td>${customer.email}</td>
+<td>${customer.phone}</td>
+<td>${customer.orders}</td>
+<td><strong>$${customer.total.toLocaleString()}</strong></td>
+<td>${customer.joinDate}</td>
+<td>
+<div class="action-buttons">
+<button class="action-btn" onclick="viewCustomerDetails('${customer.email}')"><i class="fas fa-eye"></i></button>
+<button class="action-btn" onclick="contactCustomer('${customer.email}')"><i class="fas fa-envelope"></i></button>
+</div>
+</td>
+`;
+customersTable.appendChild(row);
+});
+}
+
+// عرض تفاصيل العميل
+function viewCustomerDetails(email) {
+alert(`عرض تفاصيل العميل: ${email}`);
+}
+
+// التواصل مع العميل
+function contactCustomer(email) {
+alert(`إرسال رسالة إلى: ${email}`);
+}
+
+// عرض تبويب الإعدادات المطلوب
+function showSettingsTab(tabId) {
+// تحديث الروابط النشطة
+const settingsLinks = document.querySelectorAll('.settings-link');
+settingsLinks.forEach(link => link.classList.remove('active'));
+event.target.classList.add('active');
+
+// إخفاء جميع تبويبات الإعدادات
+const settingsTabs = document.querySelectorAll('.settings-tab');
+settingsTabs.forEach(tab => tab.style.display = 'none');
+
+// عرض التبويب المطلوب
+document.getElementById(`${tabId}-settings`).style.display = 'block';
+}
+
+// إنشاء الرسوم البيانية
+function createCharts() {
+// مخطط المبيعات الدائري
+const salesCtx = document.getElementById('salesChart').getContext('2d');
+new Chart(salesCtx, {
+type: 'doughnut',
+data: {
+labels: ['مكتمل', 'قيد التجهيز', 'ملغي'],
+datasets: [{
+data: [65, 25, 10],
+backgroundColor: ['#4CAF50', '#FF9800', '#FF6584'],
+borderWidth: 0
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: {
+position: 'bottom'
+}
+}
+}
+});
+
+// مخطط المبيعات الشهرية
+const monthlySalesCtx = document.getElementById('monthlySalesChart').getContext('2d');
+window.monthlySalesChart = new Chart(monthlySalesCtx, {
+type: 'line',
+data: {
+labels: ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر'],
+datasets: [{
+label: 'المبيعات ($)',
+data: [12000, 19000, 15000, 25000, 22000, 30000, 28000, 35000, 30000, 24580],
+borderColor: '#6C63FF',
+backgroundColor: 'rgba(108, 99, 255, 0.1)',
+fill: true,
+tension: 0.4
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: {
+display: false
+}
+},
+scales: {
+y: {
+beginAtZero: true,
+grid: {
+color: 'rgba(0, 0, 0, 0.05)'
+}
+},
+x: {
+grid: {
+color: 'rgba(0, 0, 0, 0.05)'
+}
+}
+}
+}
+});
+
+// مخطط توزيع المبيعات حسب الفئة
+const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+new Chart(categoryCtx, {
+type: 'bar',
+data: {
+labels: ['إلكترونيات', 'أزياء', 'منزلية', 'الجمال', 'رياضية'],
+datasets: [{
+label: 'المبيعات ($)',
+data: [35000, 12000, 8000, 15000, 7000],
+backgroundColor: ['#6C63FF', '#FF6584', '#36D1DC', '#4CAF50', '#FF9800'],
+borderWidth: 0
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: {
+display: false
+}
+},
+scales: {
+y: {
+beginAtZero: true,
+grid: {
+color: 'rgba(0, 0, 0, 0.05)'
+}
+},
+x: {
+grid: {
+color: 'rgba(0, 0, 0, 0.05)'
+}
+}
+}
+}
+});
+}
+
+// تحديث الرسوم البيانية
+function updateCharts() {
+// في تطبيق حقيقي، هنا سيتم تحديث البيانات في الرسوم البيانية
+console.log('تم تحديث الرسوم البيانية');
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</body>
+</html>
